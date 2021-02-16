@@ -1,6 +1,11 @@
-# Practicas de LTAW
+# Bienvenidos a la Wiki de las Practicas de LTAW de Ana!
 
 ## Indice
+* Curriculum Vitae
+* Mi equipo
+* Autor
+* Licencia
+* Enlaces
 
 ## Cv
 
