@@ -2,7 +2,7 @@
 
 ## Indice
 * [Curriculum Vitae](#Cv)
-* [Mi equipo](#Descripcion tecnica)
+* [Mi equipo](#Descripcion-tecnica)
 * [Autor](#Autor)
 * [Licencia](#Licencia)
 * [Enlaces](#Enlaces)
@@ -12,14 +12,14 @@
 Aun en proceso de ser Ingeniera de Sistemas Audiovisuales y Multimedia. 
 
 ### Herramientas y tecnologias
-*Lenguajes de programación:
-  *ADA
-  *Python
-  *JavaScript
-  *HTML
-  *CSS
-  *Matlab
-*Conocimientos de equipos de audio y video
+* Lenguajes de programación:
+  * ADA
+  * Python
+  * JavaScript
+  * HTML
+  * CSS
+  * Matlab
+* Conocimientos de equipos de audio y video
 
 **¡TODO EL ESFUERZO RECIBE SUS FRUTOS!**
 
