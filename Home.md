@@ -1,4 +1,5 @@
 # Bienvenidos a la Wiki de las Practicas de LTAW de Ana!
+![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P0/wiki/Portada.PNG)
 
 ## Índice
 * [Curriculum Vitae](#Curriculum-Vitae)
