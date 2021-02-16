@@ -27,7 +27,8 @@ Aun en proceso de ser Ingeniera de Sistemas Audiovisuales y Multimedia.
 ### Aficiones
 De vez en cuando, cuando no tengo que programar soy llamada *'La reina de la repostería'*. Aquí os dejo algunas de mis obras de arte:
 
-![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P0/wiki/tarta1.PNG) ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P0/wiki/donuts1.PNG)
+![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P0/wiki/tarta1.PNG) 
+![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P0/wiki/donuts1.PNG)
 
 ## Descripción técnica de mi equipo
 
