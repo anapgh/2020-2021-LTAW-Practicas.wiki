@@ -39,14 +39,11 @@ Las prácticas son realizadas con un ordenador de mesa con las siguientes caract
 | Características|Intel(R)Core(TM) i3-3220 CPU @ 3.30GHz|8GB|Windows 10 Education-Version 20H2(x64)|
 
 
-
-
-
-
 ## Autor
 >[Ana Poveda Garcia Herrero](https://github.com/anapgh) 
 
 ## Licencia
+![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P0/wiki/licencia.PNG)
 
 ## Enlaces
 1. 
