@@ -31,6 +31,15 @@ De vez en cuando, cuando no tengo que programar soy llamada *'La reina de la rep
 
 
 ## Descripción técnica de mi equipo
+Las prácticas son realizadas con un ordenador de mesa con las siguientes características:
+                 --------------------------------------------
+                 |Procesador       |RAM|Sistema Operativo   |
+-------------------------------------------------------------
+| Características|Intel(R)Core(TM) |8GB|Windows 10 Education|
+|                |i3-3220 CPU      |   |Version 20H2        |
+|                |@ 3.30GHz        |   |64 bits             |
+-------------------------------------------------------------
+
 
 ## Autor
 >[Ana Poveda Garcia Herrero](https://github.com/anapgh) 
@@ -38,3 +47,4 @@ De vez en cuando, cuando no tengo que programar soy llamada *'La reina de la rep
 ## Licencia
 
 ## Enlaces
+1. 
