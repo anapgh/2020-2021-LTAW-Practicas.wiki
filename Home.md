@@ -22,7 +22,11 @@ Aun en proceso de ser Ingeniera de Sistemas Audiovisuales y Multimedia.
   * Matlab
 * Conocimientos de equipos de audio y video
 
-**¡TODO EL ESFUERZO RECIBE SUS FRUTOS!**
+### Consejos para sacarte la carrera
+1. Sé constante
+2. No te rindas
+3. Paciencia
+4. **¡TODO EL ESFUERZO RECIBE SUS FRUTOS!**
 
 ### Aficiones
 De vez en cuando, cuando no tengo que programar soy llamada *'La reina de la repostería'*. Aquí os dejo algunas de mis obras de arte:
@@ -46,4 +50,11 @@ Las prácticas son realizadas con un ordenador de mesa con las siguientes caract
 ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P0/wiki/licencia.PNG)
 
 ## Enlaces
-1. 
+Interésate por algunas de las herramientas que vamos a usar este **curso 2020/21**:
+> [VSCode](https://es.wikipedia.org/wiki/Visual_Studio_Code)
+
+> [Markdown](https://markdown.es/sintaxis-markdown/)
+
+> [Node.js](https://openwebinars.net/blog/que-es-nodejs/)
+
+> [Django](https://openwebinars.net/blog/que-es-django-y-por-que-usarlo/)
