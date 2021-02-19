@@ -31,14 +31,16 @@ De vez en cuando, cuando no tengo que programar soy llamada *'La reina de la rep
 
 
 ## Descripción técnica de mi equipo
+
 Las prácticas son realizadas con un ordenador de mesa con las siguientes características:
-                 --------------------------------------------
-                 |Procesador       |RAM|Sistema Operativo   |
--------------------------------------------------------------
-| Características|Intel(R)Core(TM) |8GB|Windows 10 Education|
-|                |i3-3220 CPU      |   |Version 20H2        |
-|                |@ 3.30GHz        |   |64 bits             |
--------------------------------------------------------------
+                
+|                |            Procesador                |RAM| Sistema Operativo                    |
+|----------------|--------------------------------------|---|--------------------------------------|
+| Características|Intel(R)Core(TM) i3-3220 CPU @ 3.30GHz|8GB|Windows 10 Education-Version 20H2(x64)|
+
+
+
+
 
 
 ## Autor
