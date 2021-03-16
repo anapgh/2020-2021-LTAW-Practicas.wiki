@@ -18,6 +18,7 @@ Omitimos S2, S3 y S4 (son de ejercicios de aprendizaje) y wiki (que trae imágen
    * Varios archivos HTML
    * Varios archivos CSS
    * 1 único archivo Js 
+
 Nuestro proyecto consiste en una tienda de repostería, el cual tiene una parte *Front end* (lo que ve el cliente) y una parte *Back end* (el servidor). 
 
 ### Front end
