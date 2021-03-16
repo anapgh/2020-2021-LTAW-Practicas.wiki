@@ -43,11 +43,20 @@ En diseño de software el *back end* es la parte que procesa la entrada desde el
 
 En nuestro caso, esta compuesta por un único archivo de JavaScript llamado *tienda.js* , que lo ejecutaremos con *node.js*.
 
-
-
-
-
-
+En este archivo nos encontraremos lo siguiente:
+1. Importación de los **módulos** a utilizar, *http*, *fs* y *url*.
+2. El **puerto** donde escucha el servidor, en este caso, el puerto **9000**.
+3. **Creación del servidor** utilizando el módulo *http*, con el método **createServer** con una **función de retrollamada**, siendo *req* la **solicitud** y *res* la **respuesta**:
+   * _**const server = http.createServer(function(req, res){}**_
+4. Dentro de la función de retrollamada, extraemos el **recurso solicitado** de la petición *(req)* con el **método url**, **parseándolo** y **creando un objeto de url**.
+5. Creamos una variable *filename*, que será nuestro **fichero a devolver**, y comprobamos si la ruta del recurso solicitado es el **elemento raíz**, si lo es, le asignamos al fichero la **página principal** *tienda.html*, sino, le añadimos **la ruta**.
+6. Del fichero a devolver, extraemos su **extensión**, par comprobar que tipo de dato es, y asignarle un **tipo de mime**.
+7. Tras esto, haciendo uso del **modulo fs** y de su **método** *readFyle* con una función de retrollamada, hacemos **control** de si la página es encontrada, **mensaje de 200 OK**, o si no lo es, **mensaje de 404 NOT FOUND** en la **cabecera**, usando *res.writeHead()*.
+8. Además, nos va a ir devolviendo el tipo de recurso solicitado en función de su **mime**, en el campo **Content-Type** de la cabecera, y escribiendo los datos con *res.write()* y terminando con *res.end()*
+9. **Activar el servidor** creado, para que escuche en el **puerto** definido
+   * _**server.listen(PUERTO);**_
+10. Además, te irás encontrando **comentarios en la consola**, para guiarte un poco el camino.
+11. **¡SUERTE!**
 
 ## Manual del usuario
 ### ¡Bienvenidos a la repostería de Ana Pi!
