@@ -7,6 +7,7 @@
 ## Documentación técnica
 ### ¡Bienvenido!
 Si estás aquí... es porque eres un ingeniero con muchas ganas de aprender!
+
 Lo primero que te vas a encontrar es esta carpeta llena de archivos:
 
 ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P1/wiki/archivos.JPG)
