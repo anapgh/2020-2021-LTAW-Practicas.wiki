@@ -6,6 +6,18 @@
 
 ## Documentación técnica
 ### ¡Bienvenido!
+Si estás aquí... es que has decidido dar un pasito más en las páginas web, ¡esta vez de forma dinámica!
+
+Lo primero que te vas a encontrar es una carpeta llena de archivos:
+![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/archivos.JPG)
+
+Omitimos Ejemplos, L5, S5, S6 y S7(son de ejercicios de aprendizaje) y wiki (que trae imágenes para crear el manual). Por lo que nos quedamos con lo demás:
+* Carpeta Imágenes: con las imágenes a utilizar en el proyecto.
+* Diferentes archivos:
+  * Varios archivos HTML. El principal *main.html*, uno por cada producto y los demás de login, carrito, etc.
+  * Icono **Favicon**.
+  * 2 archivos CSS. Para el estilo en general y otro especializado para los productos.
+  * 2 archivos Js. Para el servidor, *form-server2.js* y otro para el cliente, *cliente.js*.
 
 ### Front end
 
