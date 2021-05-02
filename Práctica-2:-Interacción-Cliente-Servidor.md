@@ -13,6 +13,9 @@
 
 
 ## Manual del usuario
+¡Bienvenido a *Modas Ángela*! 
+Esta tienda esta fundada por una abuela con mucho amor a sus nietos, ¡espero que os guste!
+A continuación, puedes seguir los siguientes pasos:
 1. Abre un terminal, como puede ser el intregrado de *VSCode* y escribe lo siguiente:
     * **_node form-user2.js_**
 2. Tras esto, se te iniciará el servidor de nuestra tienda.
