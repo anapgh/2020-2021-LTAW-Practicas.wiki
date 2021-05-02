@@ -25,7 +25,8 @@ Omitimos Ejemplos, L5, S5, S6 y S7(son de ejercicios de aprendizaje) y wiki (que
 
 
 ## Manual del usuario
-¡Bienvenido a **Modas Ángela**! 
+### ¡Bienvenido a *Modas Ángela*! 
+
 Esta tienda esta fundada por una abuela con mucho amor a sus nietos, ¡espero que os guste!
 
 A continuación, puedes seguir los siguientes pasos:
