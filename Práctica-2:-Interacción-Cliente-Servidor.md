@@ -48,7 +48,7 @@ Al darle *click* te mostrará un listado con los productos metidos en la cesta y
 ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/finalizar.JPG)
 
 Después, recibirás un mensaje de confirmación. 
-![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/finalizar.JPG)
+![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/finalizar-ok.JPG)
 
 Y tu pedido se habrá guardado en la base de datos de json.
 ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/json.JPG)
