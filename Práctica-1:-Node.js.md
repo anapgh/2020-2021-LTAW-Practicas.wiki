@@ -65,7 +65,7 @@ En este archivo nos encontraremos lo siguiente:
 Lo primero de todo, desayuna bien bien antes de entrar aquí sino... ¡se te va a caer la baba!
 A continuación, puedes seguir los siguientes pasos:
 1. Abre un terminal, como puede ser el intregrado de *VSCode* y escribe lo siguiente:
-    * **_node.js tienda.js_**
+    * **_node tienda.js_**
 2. Tras esto, se te iniciará el servidor de nuestra tienda.
 3. Después, abre un navegador como puede ser *Firefox*, e introduce la dirección IP de *localhost* (127.0.0.1) y el puerto donde escucha el servidor (9000), de la siguiente manera como URL:
     * _**127.0.0.1:9000**_
