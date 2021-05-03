@@ -26,14 +26,20 @@ El diseño de software del front end es la parte del software que interactúa co
 
 En nuestro caso, esta compuesta por varios documentos de HTML, hojas de estilo CSS y un archivo JavaScript. Concretamente:
 * La página principal, llamada *main.html* y tiene su propia hoja de estilo llamada *main.css*. En esta página podemos encontrar:
-  1. En la cabecera Head:
-
-El formato de texto, en este caso UTF-8.
-El título de la página.
-La compatibilidad con diferentes dispositivos.
-El link con su hoja de estilo CSS.
-Y su icono de favicon (propio) creado en la siguiente página: favicon
-* Páginas de cada producto, *product1.html*, *product2.html*, *product3.html*, *product4.html* y *product5.html*. En estas páginas
+  1. En la cabecera *Head*:
+     * El formato de texto, en este caso *UTF-8*.
+     * La compatibilidad con diferentes dispositivos.
+     * El título de la página.
+     * El link con su hoja de estilo CSS.
+     * Y su icono de favicon (propio) creado en la siguiente página: [favicon](https://www.favicon.cc/)
+     * Fichero JavaScript correspondiente al cliente, *cliente.js*.
+  2. En el cuerpo *Body* tenemos:
+     * Imagen del logo
+     * Barra con los siguientes botones:
+       * Botón **login* para loguearte, que hace referencia a los archivos *form-user-login.html* siendo un formulario (_**recurso /login**_), y *form-user-res.html* y *form-user-res-error.html* siendo las respuestas (_**recurso /procesar**_).
+       * Botón **Finalizar compra** donde te muestra tu cesta y un formulario, hace referencia a los archivos *form-comprar.html* siendo el formulario (_**recurso /comprar**_), y *form-comprar-res.html* siendo la respuesta (**_recurso /finalizar_**).
+       * **Caja de búsquedas de productos**, el cual hace referencia al _**recurso /buscar**_.
+       * **5 productos** (bufandas, gorros, monederos, jerséis y bolsos), y que cada imagen nos vincula a un documento HTML personalizado con un archivo css en común, *product1.css*. *product1.html*, *product2.html*, *product3.html*, *product4.html* y *product5.html*. Además, estos documentos comparten la misma estética, el mismo logo y la misma barra **añadir carrito**, haciendo referencia al **_recurso producto/carrito _** y al html *carrito.html* y **acceso a pagina principal** haciendo referencia al **_recurso /_** y al html *main.html*.
 
 
 ### Back end 
