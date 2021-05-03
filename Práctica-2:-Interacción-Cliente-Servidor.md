@@ -246,34 +246,217 @@ En este archivo nos encontraremos lo siguiente:
 
 14. Comprobamos los **recursos solicitados**, con *myURL.pathname*:
     * **recurso '/'**: Se solicita el recurso raíz, se comprobará si el usuario esta logueado o no para mostrar una página principal con el nombre de usuario y la opción de realizar la compra, o sin él usuario y sin poder realizar una compra. Todo el contenido, se guardará en nuestra variable global **content** al igual que se devolverá el **content_type** determinado, por defecto el mime *text/html*.
-             ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/raiz.JPG)
+       ```javascript
+       //-- Comprobamos las rutas solicitadas
+       //-- Acceder al recurso raiz
+       if(myURL.pathname == '/'){
+           //-- Comprobar si hay cookie de ese usuario
+               if(user){
+                   //-- Introducir su nombre en la pagina principal
+                   content = MAIN.replace('<h3></h3>', '<h3> Usuario: ' + user + '</h3>');
+                   content = content.replace('<b></b>', '<a  class= "elemen" href="/comprar">Finalizar Comprar</a>');
+                   main_pag = content;
+               }else{
+                   //-- Pagina principal con el login
+                   content = MAIN; 
+                   main_pag = content;
+               }
+       ```
 
-    * **recurso '/login'**: Se comprueba si hay **cookie de user**, si es así se muestra una respuesta de que ya estas logueado, sino te muestra un **formulario para loguearte**.                               
-            ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursologin.JPG)
+    * **recurso '/login'**: Se comprueba si hay **cookie de user**, si es así se muestra una respuesta de que ya estas logueado, sino te muestra un **formulario para loguearte**.     
+       ```javascript
+        //-- Acceder al recurso login
+        }else if (myURL.pathname == '/login'){
+            //-- Comprobamos si hay cookie de ese usuario
+            if(user){
+            //-- No le mandamos el formulario
+            //-- Le decimos que ya esta logeado
+            console.log('Hay cookie guardada, ya estas logeado');
+            content = LOGIN.replace("USUARIO", user );
 
+            }else{
+            console.log('No hay cookie, hay que logearse');
+            //-- Le mandamos el formulario para que se registre
+            content = FORMULARIO;
+            }
+            ext = "html";    
+      ```             
     * **recurso '/procesar'**: Tras el recurso anterior, si le das a enviar al formulario se llamará a este recurso, que solo podrás ser aceptado como usuario si estas **registrado** en la base de datos con tu **nombre de usuario y contraseña**, sino error de **usuario desconocido**.
-             ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursoprocesar.JPG)
+        ```javascript
+        //-- Acceder al recurso procesar
+        }else if (myURL.pathname == '/procesar'){
+            //-- Comprobamos si el usuario esta registrado en JSON, si es asi OK
+            if ((nombre_reg.includes(nombre)) && password_reg.includes(password))){
 
+                console.log('User: ' + nombre);
+
+                //-- Asignar la cookie del usuario registrado
+                res.setHeader('Set-Cookie', "user=" + nombre );
+
+                //-- Mostramos la pagina OK
+                console.log('Usuario registrado');
+                content = RESPUESTAOK;
+                html_extra = nombre;
+                content = content.replace("HTML_EXTRA", html_extra);
+
+            }else{
+                content = RESPUESTAERROR;
+            }
+        ```
     * **recurso '/comprar'**: Te mostrará un formulario para que finalices tu compra con **direccion** de envio y **tarjeta**, además de que te indicará los productos que tienes en tu cesta.                                               
-              ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursocomprar.JPG)
+        ```javascript
+        }else if (myURL.pathname == '/comprar'){
+           content = COMPRAR.replace('PRODUCTOS', productos_carrito)
+        ```   
 
     * **recurso '/finalizar'**: Te mostrará un mensaje de confirmación del pedido.
-              ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursofinalizar.JPG)
+       ```javascript
+       }else if (myURL.pathname == '/finalizar'){
+           content = RESPUESTACOMP;
+        ```               
 
     * **recursos '/producto1', '/producto2', '/producto3', '/producto4'y  '/producto5'**: Te mostrará el contenido de la página de cada producto, añadiendole el **precio** y **descripción** de cada producto extrayéndolo de los arrays creados anteriormente del fichero *json*.
-              ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursoproductos.JPG)
+        ```javascript
+        //-- Acceder al recurso producto 1
+        }else if(myURL.pathname == '/producto1'){
+            content = PRODUCTO1;
+            //-- Obtengo las descripciones y precios de cada producto
+            for (i=0; i<6; i++){
+            content = content.replace('DESCRIPCION' + (i+1), descripcion["Bufanda"][i])
+            content = content.replace('PRECIO' + (i+1), precio["Bufanda"][i])
+            }
+
+        //-- Acceder al recurso producto 2
+        }else if(myURL.pathname == '/producto2'){
+            content = PRODUCTO2;
+            //-- Obtengo las descripciones y precios de cada producto
+            for (i=0; i<4; i++){
+            content = content.replace('DESCRIPCION' + (i+1), descripcion["Gorro"][i])
+            content = content.replace('PRECIO' + (i+1), precio["Gorro"][i])
+            }
+        //-- Acceder al recurso producto 3
+        }else if(myURL.pathname == '/producto3'){
+            content = PRODUCTO3;
+            //-- Obtengo las descripciones y precios de cada producto
+            for (i=0; i<4; i++){
+            content = content.replace('DESCRIPCION' + (i+1), descripcion["Monedero"][i])
+            content = content.replace('PRECIO' + (i+1), precio["Monedero"][i])
+            }
+        
+        //-- Acceder al recurso producto 4  
+        }else if(myURL.pathname == '/producto4'){
+            content = PRODUCTO4;
+            //-- Obtengo las descripciones y precios de cada producto
+            for (i=0; i<2; i++){
+            content = content.replace('DESCRIPCION' + (i+1), descripcion["Jersey"][i])
+            content = content.replace('PRECIO' + (i+1), precio["Jersey"][i])
+            }
+        //-- Acceder al recurso producto 5
+        }else if(myURL.pathname == '/producto5'){
+            content = PRODUCTO5;
+            //-- Obtengo las descripciones y precios de cada producto
+            content = content.replace('DESCRIPCION1' , descripcion["Bolso"][0])
+            content = content.replace('PRECIO1', precio["Bolso"][0])
+        ``` 
 
     * **recurso 'producto/carrito'**: Al solicitar este recurso, añadirá al carrito de la compra el producto donde lo haya solicitado. Sumará la cantidad de cada producto:
-             ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/carrito-1.JPG)
+        ```javascript
+        //-- Acceder a recurso carrito
+        }else if(myURL.pathname == '/producto1/carrito' || myURL.pathname == '/producto2/carrito' ||
+                myURL.pathname == '/producto3/carrito' || myURL.pathname == '/producto4/carrito' ||
+                myURL.pathname == '/producto5/carrito' ){
+            //-- Extraigo el producto
+            producto_path = myURL.pathname.split('/')[1];
+            //-- Establecer el nombre del producto
+            if (producto_path =='producto1'){
+            producto = 'Bufanda';
+            }else if( producto_path == 'producto2'){
+            producto = 'Gorro';
+            }else if( producto_path == 'producto3'){
+            producto = 'Monedero';
+            }else if( producto_path == 'producto4'){
+            producto = 'Jersey';
+            }else{
+            producto = 'Bolso';
+            }
+            //-- Añado el producto al array de productos
+            productos.push(producto);
+            //-- Contar la cantidad de cada producto
+            let productos_sum = {};
+            productos.forEach(function(numero){
+            productos_sum[numero] = (productos_sum[numero] || 0) + 1;
+        });
+        ```           
 
        Añadirá los productos a la página de *carrito.html*, añadirá la **cookie** *carrito* con los 
        correspodientes productos con la sintaxis _**carrito= producto:cantidad**_ y además añadirá esos 
        productos a pedido: 
-             ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/carrito-2.JPG)            
+       ```javascript
+        //-- Variables para devolver al html
+        let total = '';
+        let total_cookie = '';
+        let list_prod = [];
+        //-- Pasar los productos sumados a string
+        for (i=0; i<Object.keys(productos_sum).length; i++){
+        prod = Object.keys(productos_sum)
+        cant = Object.values(productos_sum)
+        total += ('<h4>' + prod[i] + ': ' + cant[i] + '</h4>')
+        total_cookie += (prod[i] + ': ' + cant[i] + ', ')
+        pedido = {"producto": prod[i],
+                    "unidades": cant[i]}
+        list_prod.push(pedido)
+        }
+        //-- Lista de productos, para el json
+        list_productos = list_prod;
+        console.log('PEDIDO:')
+        console.log(list_productos)
+        //-- Lista de productos para mostrar en la compra
+        productos_carrito = total;
+    
+        //-- Asignar la cookie del pedido
+        res.setHeader('Set-Cookie', "carrito=" + total_cookie);
+        content = CARRO.replace('NINGUNO', total );
+        content = content.replace('VOLVER', "<a class='button' href='/" + producto_path + "'>Volver atras</a>");
+       ```                        
 
-    * **recurso '/productos'**: Al solicitar este recurso, tenemos en cuenta la **barra de búsquedas** y nos mostrará por consola los productos que coinciden con esa búsqueda. Además, guardaremos en la variable global **busqueda** el resultado, para usarlo en el siguiente recurso.   
-            ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursoproductos1.JPG) 
+    * **recurso '/productos'**: Al solicitar este recurso, tenemos en cuenta la **barra de búsquedas** y nos mostrará por consola los productos que coinciden con esa búsqueda. Además, guardaremos en la variable global **busqueda** el resultado, para usarlo en el siguiente recurso.
+        ```javascript
+        //-- Recurso productos
+        //-- Ahora vamos a tener en cuenta las busquedas
+        }else if(myURL.pathname =='/productos'){
+            console.log("Peticion de Productos!")
+            content_type = mime_type["json"];
 
+            //-- Leer los parámetros
+            let param1 = myURL.searchParams.get('param1');
+
+            //-- Convertimos los caracteres alphanumericos en string
+            param1 = param1.toUpperCase();
+
+            console.log("  Param: " +  param1);
+
+            //-- Se construye nuevo Array de resultado de busquedas
+            let result = [];
+
+            //-- Para ello
+            //-- Recorremos todos los productos de la base de datos
+            //-- Y los que cuadren, se añaden al array
+            for (let prod of productos_json) {
+                //-- Pasar a mayúsculas
+                prodU = prod.toUpperCase();
+
+                //-- Si el producto comienza por lo indicado en el parametro
+                //-- meter este producto en el array de resultados
+                if (prodU.startsWith(param1)) {
+                    result.push(prod);
+                }
+            }
+            //-- Imprimimos el aray de resultado de busquedas
+            console.log(result);
+            busqueda = result;
+            //-- Pasamos el resultado a formato JSON con stringify
+            content = JSON.stringify(result);
+        ```   
        Este recurso, va a estar enlazado con el fichero *cliente.js*, el cual va a devolver por pantalla en el 
        **display** correspondiente los productos que coincidan con estas búsqueda cuando la búsqueda sea mayor 
        o igual a 3 caracteres. Esto va a ser nuestra **petición AJAX**, que se realizará con el método 
@@ -282,7 +465,45 @@ En este archivo nos encontraremos lo siguiente:
     * **recurso '/buscar'**: Este recurso se solicita cuando das al **botón 'buscar** de la página principal al realizar una **búsqueda**, de esta manera, comprobará que producto se ha buscado y te devolverá la página del producto correspondiente, y sino te mantendrá en la página principal.
 
     * **recurso distinto a los demás**: Si se solicita un recurso que no es ninguno de los anteriores, extraerá el **nombre del recurso** (*path*), comprobará sus carpetas y establecerá un fichero de busqueda **filename**. De esta manera, cogerá la **extensión** del fichero pedido para poder obtener su **mime**. Luego se leerá el recurso solicitado con el modulo *fs* y su método **readFile()**. En el caso de que no sea un recurso que tenga, se obtendrá una página de **404 NOT FOUND**.
-          ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/resto.JPG) 
+        ```javascript
+        }else{
+            path = myURL.pathname.split('/');
+            ext = '';
+            if (path.length > 2){
+                file = path[path.length-1]
+                ext = file.split('.')[1]
+                if(path.length == 3){
+                    if (path[1].startsWith('producto')){
+                    filename = file
+                    }else{
+                    filename = path[1] + '/' + file
+                    }
+                }else{
+                    filename = path[2] + '/' + file
+                }
+            }else{
+                filename = myURL.pathname.split('/')[1];
+                ext = filename.split('.')[1]
+            }
+            fs.readFile(filename, (err, data) => {
+                //-- Controlar si la pagina es no encontrada.
+                //-- Devolver pagina de error personalizada, 404 NOT FOUND
+                if (err){
+                    res.writeHead(404, {'Content-Type': content_type});
+                    res.write(ERROR);
+                    res.end();
+                }else{
+                    //-- Todo correcto
+                    //-- Devolvemos segun el tipo de mime
+                    content_type = mime_type[ext];
+                    res.setHeader('Content-Type', content_type);
+                    res.write(data);
+                    res.end();
+                } 
+            });
+            return;
+        }
+        ```
 
 15. En cada solicitud de recurso, se hará con el método GET estableciendo los campos de cabecera **Content-Type** con el valor del **mime**, y un **mensaje de 200 OK**, o si da error, **mensaje de 404 NOT FOUND** usando *res.writeHead()* o *res.setHeader()*. Además, se va a ir escribiendo los datos con *res.write()* y terminando con *res.end()*.
 16. **Activar el servidor creado**, para que escuche en el **puerto** definido.
