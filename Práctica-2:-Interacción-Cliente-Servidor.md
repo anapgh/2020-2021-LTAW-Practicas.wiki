@@ -146,8 +146,6 @@ En este archivo nos encontraremos lo siguiente:
 17. Además, te irás encontrando **comentarios en la consola**, para guiarte un poco el camino.
 18. **¡SUERTE!**
 
-____________
-
 ## Manual del usuario
 ### ¡Bienvenido a *Modas Ángela*! 
 
