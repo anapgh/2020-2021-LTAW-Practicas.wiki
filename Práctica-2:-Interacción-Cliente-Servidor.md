@@ -22,7 +22,7 @@ Omitimos Ejemplos, L5, S5, S6 y S7(son de ejercicios de aprendizaje) y wiki (que
 Nuestro proyecto consiste en una tienda de productos artesanos de lanas, la cual tiene una parte Front end (lo que ve el cliente) y una parte Back end (el servidor).
 
 ### Front end
-El diseño de software del front end es la parte del software que interactúa con los usuarios.
+En diseño de software el *front end* es la parte del software que interactúa con los usuarios.
 
 En nuestro caso, esta compuesta por varios documentos de HTML, hojas de estilo CSS y un archivo JavaScript. Concretamente:
 * La página principal, llamada *main.html* y tiene su propia hoja de estilo llamada *main.css*. En esta página podemos encontrar:
@@ -44,7 +44,75 @@ En nuestro caso, esta compuesta por varios documentos de HTML, hojas de estilo C
      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/html.JPG)
 
 ### Back end 
+En diseño de software el *back end* es la parte que procesa la entrada desde el *front end*.
 
+En nuestro caso, esta compuesta por un único archivo de JavaScript llamado *form-user2.js* , que lo ejecutaremos con *node.js*.
+
+En este archivo nos encontraremos lo siguiente:
+
+1. Importación de los **módulos** a utilizar, *http*, *fs* y *url*.
+
+   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/modulos.JPG)
+2. El **puerto** donde escucha el servidor, en este caso, el puerto **9000**.
+
+   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/puerto.JPG)
+3. Leer los ficheros que contienen las páginas web con el módulo *fs* y el método **readFileSync('fichero', 'utf-8)**:
+    * **Formulario**: *form-user.html*, que contiene el formulario para loguearse.
+    * **Main**: *main.html*, que contiene la página principal.
+    * **Error**: *error_page.html*, que contiene la página de 404 NOT FOUND.
+    * **Producto1-5**: páginas a cada producto.
+    * **Carro**: *carrito.html*, contiene la página de añadir al carrito.
+    * **Respuestaok**: *form-user-res.html*, que contiene la respuesta a un usuario conrrecto.
+    * **Respuestaerror**: *form-user-res-error.html*, que contiene la respuesta a un usuario desconocido.
+    * **Login**: *form-user-login.html*, que contiene la respuesta a que el usuario ya esta logueado.
+    * **Comprar**: *form-comprar.html*, que contiene el formulario con dirección y tarjeta además de la cesta del pedido para finalizar la compra.
+    * **Respuestacomp**: *form-comprar-res.html*, que contiene la respuesta al finalizar la compra.
+4. Leer el fichero **json** con el método **readFileSync()** y **parseárlo**:
+
+   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/jsonlectura.JPG)
+
+5. Creamos variables globales que nos van a ser de ayuda, como **busqueda** para que sea utilizado para el recurso */buscar*, **main_pag** para no perder el contenido de la pagina principal, **content** donde guardaremos el contenido a devolver.
+6. Creamos un array de nombres registrados y productos registrados que se encuentran en nuestra base de datos para luego poder comparar.
+
+      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/nombres-registrados.JPG)
+
+7. Creamos array de los productos que contiene el json, extraemos su **nombre**, su **precio** y su **descripción** ya que luego se utilizará para mostrar esos valores en cada página correspondiente.
+
+      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/productos-json.JPG)
+
+8. Definimos los tipos de **mime** que vamos a utilizar:
+
+      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/mime.JPG)
+
+9. **Creación del servidor** utilizando el módulo *http*, con el método **createServer** con una **función de retrollamada**, siendo *req* la **solicitud** y *res* la **respuesta**:
+    * _**const server = http.createServer(function(req, res){}**_
+
+10. Dentro de la función de retrollamada, extraemos el **recurso solicitado** de la petición *(req)* con el **método url**, **parseándolo** y **creando un objeto de url**.
+
+      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/myUrl.JPG)
+
+11. Comprobamos si hay **cookies**, y si es así extraemos las que se llamen **user** o **carrito**.
+
+      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/cookies.JPG)
+
+12. Leemos los **parámetros** correspondientes a los formularios de **login** y **finalizar compra**, que son *nombre*, *password*, *direccion* y *tarjeta*.
+13. Hacemos una comprobación de si los parámetros *direccion* y *tarjeta* son distintos de **null**, si es así significará que se ha realizado una compra y se tiene que guardar el pedido en la base de datos (en nuestro caso un json distinto para no modificar el original).
+
+      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/comprobardireccion.JPG)
+
+14. Comprobamos los **recursos solicitados**, con *myURL.pathname*:
+    * **recurso '/'**: Se solicita el recurso raíz, se comprobará si el usuario esta logueado o no para mostrar una página principal con el nombre de usuario y la opción de realizar la compra, o sin él usuario y sin poder realizar una compra. Todo el contenido, se guardará en nuestra variable global **content** al igual que se devolverá el **content_type** determinado, por defecto el mime *text/html*.
+
+             ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/raiz.JPG)
+
+______________________
+7. Tras esto, haciendo uso del **modulo fs** y de su **método** *readFyle* con una función de retrollamada, hacemos **control** de si la página es encontrada, **mensaje de 200 OK**, o si no lo es, **mensaje de 404 NOT FOUND** en la **cabecera**, usando *res.writeHead()*.
+8. Además, nos va a ir devolviendo el tipo de recurso solicitado en función de su **mime**, en el campo **Content-Type** de la cabecera, y escribiendo los datos con *res.write()* y terminando con *res.end()*
+9. **Activar el servidor** creado, para que escuche en el **puerto** definido
+   * _**server.listen(PUERTO);**_
+10. Además, te irás encontrando **comentarios en la consola**, para guiarte un poco el camino.
+11. **¡SUERTE!**
+____________
 
 ## Manual del usuario
 ### ¡Bienvenido a *Modas Ángela*! 
