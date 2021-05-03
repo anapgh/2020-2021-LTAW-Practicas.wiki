@@ -104,14 +104,13 @@ En este archivo nos encontraremos lo siguiente:
     * **recurso '/'**: Se solicita el recurso raíz, se comprobará si el usuario esta logueado o no para mostrar una página principal con el nombre de usuario y la opción de realizar la compra, o sin él usuario y sin poder realizar una compra. Todo el contenido, se guardará en nuestra variable global **content** al igual que se devolverá el **content_type** determinado, por defecto el mime *text/html*.
              ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/raiz.JPG)
 
-    * **recurso '/login'**: Se comprueba si hay **cookie de user**, si es así se muestra una respuesta de que ya estas logueado, sino te muestra un **formulario para loguearte**.
-
-             ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursologin.JPG)
+    * **recurso '/login'**: Se comprueba si hay **cookie de user**, si es así se muestra una respuesta de que ya estas logueado, sino te muestra un **formulario para loguearte**.                               
+            ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursologin.JPG)
 
     * **recurso '/procesar'**: Tras el recurso anterior, si le das a enviar al formulario se llamará a este recurso, que solo podrás ser aceptado como usuario si estas **registrado** en la base de datos con tu **nombre de usuario y contraseña**, sino error de **usuario desconocido**.
              ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursoprocesar.JPG)
 
-    * **recurso '/comprar'**: Te mostrará un formulario para que finalices tu compra con **direccion** de envio y **tarjeta**, además de que te indicará los productos que tienes en tu cesta.
+    * **recurso '/comprar'**: Te mostrará un formulario para que finalices tu compra con **direccion** de envio y **tarjeta**, además de que te indicará los productos que tienes en tu cesta.                                               
               ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursocomprar.JPG)
 
     * **recurso '/finalizar'**: Te mostrará un mensaje de confirmación del pedido.
@@ -143,7 +142,7 @@ En este archivo nos encontraremos lo siguiente:
 
 15. En cada solicitud de recurso, se hará con el método GET estableciendo los campos de cabecera **Content-Type** con el valor del **mime**, y un **mensaje de 200 OK**, o si da error, **mensaje de 404 NOT FOUND** usando *res.writeHead()* *res.setHeader()*. Además, se va a ir escribiendo los datos con *res.write()* y terminando con *res.end()*.
 16. * **Activar el servidor creado**, para que escuche en el **puerto** definido
-   * _**server.listen(PUERTO);**_
+     * _**server.listen(PUERTO);**_
 17. Además, te irás encontrando **comentarios en la consola**, para guiarte un poco el camino.
 18. **¡SUERTE!**
 
