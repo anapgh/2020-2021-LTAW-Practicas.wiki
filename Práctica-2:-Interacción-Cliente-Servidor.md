@@ -140,8 +140,8 @@ En este archivo nos encontraremos lo siguiente:
     * **recurso distinto a los demás**: Si se solicita un recurso que no es ninguno de los anteriores, extraerá el **nombre del recurso** (*path*), comprobará sus carpetas y establecerá un fichero de busqueda **filename**. De esta manera, cogerá la **extensión** del fichero pedido para poder obtener su **mime**. Luego se leerá el recurso solicitado con el modulo *fs* y su método **readFile()**. En el caso de que no sea un recurso que tenga, se obtendrá una página de **404 NOT FOUND**.
           ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/resto.JPG) 
 
-15. En cada solicitud de recurso, se hará con el método GET estableciendo los campos de cabecera **Content-Type** con el valor del **mime**, y un **mensaje de 200 OK**, o si da error, **mensaje de 404 NOT FOUND** usando *res.writeHead()* *res.setHeader()*. Además, se va a ir escribiendo los datos con *res.write()* y terminando con *res.end()*.
-16. * **Activar el servidor creado**, para que escuche en el **puerto** definido
+15. En cada solicitud de recurso, se hará con el método GET estableciendo los campos de cabecera **Content-Type** con el valor del **mime**, y un **mensaje de 200 OK**, o si da error, **mensaje de 404 NOT FOUND** usando *res.writeHead()* o *res.setHeader()*. Además, se va a ir escribiendo los datos con *res.write()* y terminando con *res.end()*.
+16. **Activar el servidor creado**, para que escuche en el **puerto** definido.
      * _**server.listen(PUERTO);**_
 17. Además, te irás encontrando **comentarios en la consola**, para guiarte un poco el camino.
 18. **¡SUERTE!**
