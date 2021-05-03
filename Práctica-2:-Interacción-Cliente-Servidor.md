@@ -3,6 +3,7 @@
 ## Índice de contenidos
 * [Documentación técnica](#Documentación-técnica)
 * [Manual de usuario](#Manual-del-usuario)
+* [Mejoras](#Mejoras)
 
 ## Documentación técnica
 ### ¡Bienvenido!
@@ -39,7 +40,7 @@ En nuestro caso, esta compuesta por varios documentos de HTML, hojas de estilo C
        * Botón **login** para loguearte, que hace referencia a los archivos *form-user-login.html* siendo un formulario (_**recurso /login**_), y *form-user-res.html* y *form-user-res-error.html* siendo las respuestas (_**recurso /procesar**_).
        * Botón **Finalizar compra** donde te muestra tu cesta y un formulario, hace referencia a los archivos *form-comprar.html* siendo el formulario (_**recurso /comprar**_), y *form-comprar-res.html* siendo la respuesta (**_recurso /finalizar_**). Este boton solo aparece si estas logueado.
        * **Caja de búsquedas de productos**, el cual hace referencia al _**recurso /buscar**_.
-       * **5 productos** (bufandas, gorros, monederos, jerséis y bolsos), y que cada imagen nos vincula a un documento HTML personalizado (*product1.html*, *product2.html*, *product3.html*, *product4.html* y *product5.html*) con un archivo css en común, *product1.css*. Además, estos documentos comparten la misma estética, el mismo logo y la misma barra **añadir carrito**, haciendo referencia al _** recurso producto/carrito**_  y al html *carrito.html* y **acceso a pagina principal** haciendo referencia al _**recurso /**_ y al html *main.html*.
+       * **5 productos** (bufandas, gorros, monederos, jerséis y bolsos), y que cada imagen nos vincula a un documento HTML personalizado (*product1.html*, *product2.html*, *product3.html*, *product4.html* y *product5.html*) con un archivo css en común, *product1.css*. Además, estos documentos comparten la misma estética, el mismo logo y la misma barra **añadir carrito**, haciendo referencia al _**recurso producto/carrito**_  y al html *carrito.html* y **acceso a pagina principal** haciendo referencia al _**recurso /**_ y al html *main.html*.
 
      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/html.JPG)
 
@@ -210,3 +211,8 @@ A continuación, puedes seguir los siguientes pasos:
 12. Ah, se nos olvidaba! Todos los productos son 100% hechos a mano, ¡esperamos tu pedido!
 
    **ESPERO VEROS MUY PRONTO :)** 
+
+## Mejoras
+Las mejoras realizadas han sido:
+  * **Autentificación con usuario y password**.
+  * En el registro de los pedidos realizados, se ha tenido en cuenta la **cantidad de cada producto** (más de 1)
