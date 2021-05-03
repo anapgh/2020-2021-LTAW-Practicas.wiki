@@ -167,11 +167,12 @@ A continuación, puedes seguir los siguientes pasos:
     * Bolsos
 6. Puedes comprobar que te sale una opción de _login_, en el cual te logueas con tu nombre de usuario y contraseña. 
 
-![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/login.JPG)
+   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/login.JPG)
 
-Este nombre de usuario, debe estar guardado en la base de datos de json, sino te saldrá un error de usuario desconocido.
+   Este nombre de usuario, debe estar guardado en la base de datos de json, sino te saldrá un error de usuario 
+   desconocido.
 
-![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/login-error.JPG)
+   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/login-error.JPG)
 
 7. Tras loguearte, aparecerá tu nombre de usuario en la página. Y además, se habrá añadido a la _cookie_ *user* el nombre de usuario.
 ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/cookie-user.JPG)
@@ -179,14 +180,15 @@ Este nombre de usuario, debe estar guardado en la base de datos de json, sino te
 8. Además, aparecerá la opción de _finalizar compra_ (solo aparece si estas logueado).
 ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/opcion-finalizar.JPG)
 
-Al darle *click* te mostrará un listado con los productos metidos en la cesta y un formulario para rellenar, con dirección y numero de tarjeta. 
-![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/finalizar.JPG)
+   Al darle *click* te mostrará un listado con los productos metidos en la cesta y un formulario para 
+   rellenar, con dirección y numero de tarjeta. 
+   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/finalizar.JPG)
 
-Después, recibirás un mensaje de confirmación. 
-![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/finalizar-ok.JPG)
+   Después, recibirás un mensaje de confirmación. 
+   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/finalizar-ok.JPG)
 
-Y tu pedido se habrá guardado en la base de datos de json.
-![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/json.JPG)
+   Y tu pedido se habrá guardado en la base de datos de json.
+   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/json.JPG)
 
 9. Por otro lado, en la página de inicio también puedes encontrar una _barra de búsqueda_, la cual al introducir un producto te mostrará que productos coinciden con el introducido. Además, en esta barra de búsqueda te aparecerá un menú desplegable con los productos que has buscado anteriormente. Cualquier producto que elijas, deberás dar al botón *Buscar*.
 
@@ -194,14 +196,13 @@ Y tu pedido se habrá guardado en la base de datos de json.
 
 10. Centrándonos en los productos, si le hacemos *click* a cada uno, veremos los diferentes tipos con sus respectivos precios y descripciones, leídos del json.
 ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/producto.JPG)
-
-Además, en estas páginas, podremos volver al inicio dándole al botón *Acceso a pagina principal* o, podremos añadir productos con el botón *Añadir al carrito*. 
-Con este botón último, podremos visualizar los productos que vayamos añadiendo,
-
-![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/carrito.JPG)
-
-los cuales también se añadirán a la _cookie__ *carrito* con los productos añadido y las cantidades, con el formato *carrito=producto:cantidad*.
-![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/cookie-carrito.JPG)
+   Además, en estas páginas, podremos volver al inicio dándole al botón *Acceso a pagina principal* o, 
+   podremos añadir productos con el botón *Añadir al carrito*. 
+   Con este botón último, podremos visualizar los productos que vayamos añadiendo,
+   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/carrito.JPG)
+   los cuales también se añadirán a la _cookie__ *carrito* con los productos añadido y las cantidades, con el 
+   formato *carrito=producto:cantidad*.
+   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/cookie-carrito.JPG)
 
 11. Para finalizar, si metes un recurso que no existe, te aparecerá la página de _**404 NOT FOUND**_.
 ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/404.JPG)
