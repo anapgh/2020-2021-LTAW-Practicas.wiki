@@ -102,8 +102,33 @@ En este archivo nos encontraremos lo siguiente:
 
 14. Comprobamos los **recursos solicitados**, con *myURL.pathname*:
     * **recurso '/'**: Se solicita el recurso raíz, se comprobará si el usuario esta logueado o no para mostrar una página principal con el nombre de usuario y la opción de realizar la compra, o sin él usuario y sin poder realizar una compra. Todo el contenido, se guardará en nuestra variable global **content** al igual que se devolverá el **content_type** determinado, por defecto el mime *text/html*.
-
              ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/raiz.JPG)
+
+    * **recurso '/login'**: Se comprueba si hay **cookie de user**, si es así se muestra una respuesta de que ya estas logueado, sino te muestra un **formulario para loguearte**.
+
+             ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursologin.JPG)
+
+    * **recurso '/procesar'**: Tras el recurso anterior, si le das a enviar al formulario se llamará a este recurso, que solo podrás ser aceptado como usuario si estas **registrado** en la base de datos con tu **nombre de usuario y contraseña**, sino error de **usuario desconocido**.
+             ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursoprocesar.JPG)
+
+    * **recurso '/comprar'**: Te mostrará un formulario para que finalices tu compra con **direccion** de envio y **tarjeta**, además de que te indicará los productos que tienes en tu cesta.
+              ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursocomprar.JPG)
+
+    * **recurso '/finalizar'**: Te mostrará un mensaje de confirmación del pedido.
+              ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursofinalizar.JPG)
+
+    * **recursos '/producto1', '/producto2', '/producto3', '/producto4'y  '/producto5'**: Te mostrará el contenido de la página de cada producto, añadiendole el **precio** y **descripción** de cada producto extrayéndolo de los arrays creados anteriormente del fichero *json*.
+              ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursoproductos.JPG)
+
+    * **recurso 'producto/carrito'**: Al solicitar este recurso, añadirá al carrito de la compra el producto donde lo haya solicitado. Sumará la cantidad de cada producto:
+             ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/carrito-1.JPG)
+
+       Añadirá los productos a la página de *carrito.html*, añadirá la **cookie** *carrito* con los 
+       correspodientes productos con la sintaxis _**carrito= producto:cantidad**_ y además añadirá esos 
+       productos a pedido: 
+             ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/carrito-2.JPG)            
+
+
 
 ______________________
 7. Tras esto, haciendo uso del **modulo fs** y de su **método** *readFyle* con una función de retrollamada, hacemos **control** de si la página es encontrada, **mensaje de 200 OK**, o si no lo es, **mensaje de 404 NOT FOUND** en la **cabecera**, usando *res.writeHead()*.
