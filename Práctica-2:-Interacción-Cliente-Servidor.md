@@ -384,8 +384,8 @@ En este archivo nos encontraremos lo siguiente:
             //-- Contar la cantidad de cada producto
             let productos_sum = {};
             productos.forEach(function(numero){
-            productos_sum[numero] = (productos_sum[numero] || 0) + 1;
-        });
+                productos_sum[numero] = (productos_sum[numero] || 0) + 1;
+            });
         ```           
 
        Añadirá los productos a la página de *carrito.html*, añadirá la **cookie** *carrito* con los 
