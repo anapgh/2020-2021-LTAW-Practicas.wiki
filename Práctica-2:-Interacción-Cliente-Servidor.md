@@ -205,19 +205,19 @@ En este archivo nos encontraremos lo siguiente:
         //-- Recorrer todos los pares nombre-valor
         pares.forEach((element, index) => {
 
-        //-- Obtener los nombres y valores por separado
-        let [nombre, valor] = element.split('=');
+            //-- Obtener los nombres y valores por separado
+            let [nombre, valor] = element.split('=');
 
-        //-- Leer nombres
-        //-- Solo si el nombre es 'user'
-        if (nombre.trim() === 'user') {
-        user = valor;
-        //-- Si el nombre es 'carrito'
-        }else if (nombre.trim() === 'carrito') {
-        carrito = valor;
-        }
-    });
-    }else {
+            //-- Leer nombres
+            //-- Solo si el nombre es 'user'
+            if (nombre.trim() === 'user') {
+               user = valor;
+               //-- Si el nombre es 'carrito'
+            }else if (nombre.trim() === 'carrito') {
+               carrito = valor;
+            }
+        });
+    }else{
         console.log("Petición sin cookie");
     } 
     ```
@@ -322,8 +322,8 @@ En este archivo nos encontraremos lo siguiente:
             content = PRODUCTO1;
             //-- Obtengo las descripciones y precios de cada producto
             for (i=0; i<6; i++){
-            content = content.replace('DESCRIPCION' + (i+1), descripcion["Bufanda"][i])
-            content = content.replace('PRECIO' + (i+1), precio["Bufanda"][i])
+                content = content.replace('DESCRIPCION' + (i+1), descripcion["Bufanda"][i])
+                content = content.replace('PRECIO' + (i+1), precio["Bufanda"][i])
             }
 
         //-- Acceder al recurso producto 2
@@ -331,16 +331,16 @@ En este archivo nos encontraremos lo siguiente:
             content = PRODUCTO2;
             //-- Obtengo las descripciones y precios de cada producto
             for (i=0; i<4; i++){
-            content = content.replace('DESCRIPCION' + (i+1), descripcion["Gorro"][i])
-            content = content.replace('PRECIO' + (i+1), precio["Gorro"][i])
+                content = content.replace('DESCRIPCION' + (i+1), descripcion["Gorro"][i])
+                content = content.replace('PRECIO' + (i+1), precio["Gorro"][i])
             }
         //-- Acceder al recurso producto 3
         }else if(myURL.pathname == '/producto3'){
             content = PRODUCTO3;
             //-- Obtengo las descripciones y precios de cada producto
             for (i=0; i<4; i++){
-            content = content.replace('DESCRIPCION' + (i+1), descripcion["Monedero"][i])
-            content = content.replace('PRECIO' + (i+1), precio["Monedero"][i])
+                content = content.replace('DESCRIPCION' + (i+1), descripcion["Monedero"][i])
+                content = content.replace('PRECIO' + (i+1), precio["Monedero"][i])
             }
         
         //-- Acceder al recurso producto 4  
@@ -348,8 +348,8 @@ En este archivo nos encontraremos lo siguiente:
             content = PRODUCTO4;
             //-- Obtengo las descripciones y precios de cada producto
             for (i=0; i<2; i++){
-            content = content.replace('DESCRIPCION' + (i+1), descripcion["Jersey"][i])
-            content = content.replace('PRECIO' + (i+1), precio["Jersey"][i])
+                content = content.replace('DESCRIPCION' + (i+1), descripcion["Jersey"][i])
+                content = content.replace('PRECIO' + (i+1), precio["Jersey"][i])
             }
         //-- Acceder al recurso producto 5
         }else if(myURL.pathname == '/producto5'){
@@ -369,15 +369,15 @@ En este archivo nos encontraremos lo siguiente:
             producto_path = myURL.pathname.split('/')[1];
             //-- Establecer el nombre del producto
             if (producto_path =='producto1'){
-            producto = 'Bufanda';
+                producto = 'Bufanda';
             }else if( producto_path == 'producto2'){
-            producto = 'Gorro';
+                producto = 'Gorro';
             }else if( producto_path == 'producto3'){
-            producto = 'Monedero';
+                producto = 'Monedero';
             }else if( producto_path == 'producto4'){
-            producto = 'Jersey';
+                producto = 'Jersey';
             }else{
-            producto = 'Bolso';
+                producto = 'Bolso';
             }
             //-- Añado el producto al array de productos
             productos.push(producto);
@@ -398,13 +398,13 @@ En este archivo nos encontraremos lo siguiente:
         let list_prod = [];
         //-- Pasar los productos sumados a string
         for (i=0; i<Object.keys(productos_sum).length; i++){
-        prod = Object.keys(productos_sum)
-        cant = Object.values(productos_sum)
-        total += ('<h4>' + prod[i] + ': ' + cant[i] + '</h4>')
-        total_cookie += (prod[i] + ': ' + cant[i] + ', ')
-        pedido = {"producto": prod[i],
+            prod = Object.keys(productos_sum)
+            cant = Object.values(productos_sum)
+            total += ('<h4>' + prod[i] + ': ' + cant[i] + '</h4>')
+            total_cookie += (prod[i] + ': ' + cant[i] + ', ')
+            pedido = {"producto": prod[i],
                     "unidades": cant[i]}
-        list_prod.push(pedido)
+            list_prod.push(pedido)
         }
         //-- Lista de productos, para el json
         list_productos = list_prod;
@@ -474,9 +474,9 @@ En este archivo nos encontraremos lo siguiente:
                 ext = file.split('.')[1]
                 if(path.length == 3){
                     if (path[1].startsWith('producto')){
-                    filename = file
+                        filename = file
                     }else{
-                    filename = path[1] + '/' + file
+                        filename = path[1] + '/' + file
                     }
                 }else{
                     filename = path[2] + '/' + file
