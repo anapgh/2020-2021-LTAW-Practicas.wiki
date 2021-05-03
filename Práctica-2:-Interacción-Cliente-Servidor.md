@@ -36,11 +36,12 @@ En nuestro caso, esta compuesta por varios documentos de HTML, hojas de estilo C
   2. En el cuerpo *Body* tenemos:
      * Imagen del logo
      * Barra con los siguientes botones:
-       * Botón **login* para loguearte, que hace referencia a los archivos *form-user-login.html* siendo un formulario (_**recurso /login**_), y *form-user-res.html* y *form-user-res-error.html* siendo las respuestas (_**recurso /procesar**_).
-       * Botón **Finalizar compra** donde te muestra tu cesta y un formulario, hace referencia a los archivos *form-comprar.html* siendo el formulario (_**recurso /comprar**_), y *form-comprar-res.html* siendo la respuesta (**_recurso /finalizar_**).
+       * Botón **login** para loguearte, que hace referencia a los archivos *form-user-login.html* siendo un formulario (_**recurso /login**_), y *form-user-res.html* y *form-user-res-error.html* siendo las respuestas (_**recurso /procesar**_).
+       * Botón **Finalizar compra** donde te muestra tu cesta y un formulario, hace referencia a los archivos *form-comprar.html* siendo el formulario (_**recurso /comprar**_), y *form-comprar-res.html* siendo la respuesta (**_recurso /finalizar_**). Este boton solo aparece si estas logueado.
        * **Caja de búsquedas de productos**, el cual hace referencia al _**recurso /buscar**_.
-       * **5 productos** (bufandas, gorros, monederos, jerséis y bolsos), y que cada imagen nos vincula a un documento HTML personalizado con un archivo css en común, *product1.css*. *product1.html*, *product2.html*, *product3.html*, *product4.html* y *product5.html*. Además, estos documentos comparten la misma estética, el mismo logo y la misma barra **añadir carrito**, haciendo referencia al **_recurso producto/carrito _** y al html *carrito.html* y **acceso a pagina principal** haciendo referencia al **_recurso /_** y al html *main.html*.
+       * **5 productos** (bufandas, gorros, monederos, jerséis y bolsos), y que cada imagen nos vincula a un documento HTML personalizado (*product1.html*, *product2.html*, *product3.html*, *product4.html* y *product5.html*) con un archivo css en común, *product1.css*. Además, estos documentos comparten la misma estética, el mismo logo y la misma barra **añadir carrito**, haciendo referencia al _** recurso producto/carrito**_  y al html *carrito.html* y **acceso a pagina principal** haciendo referencia al _**recurso /**_ y al html *main.html*.
 
+![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/html.JPG)
 
 ### Back end 
 
@@ -54,8 +55,8 @@ A continuación, puedes seguir los siguientes pasos:
 1. Abre un terminal, como puede ser el intregrado de *VSCode* y escribe lo siguiente:
     * **_node form-user2.js_**
 2. Tras esto, se te iniciará el servidor de nuestra tienda.
-3. Después, abre un navegador como puede ser *Firefox*, e introduce la dirección IP de *localhost* (127.0.0.1) y el puerto donde escucha el servidor (8080), de la siguiente manera como URL:
-    * _**127.0.0.1:8080**_
+3. Después, abre un navegador como puede ser *Firefox*, e introduce la dirección IP de *localhost* (127.0.0.1) y el puerto donde escucha el servidor (9000), de la siguiente manera como URL:
+    * _**127.0.0.1:9000**_
 4. ¡Ya podrás visualizar la tienda!
  ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/Paginaweb.JPG)
 5. Puedes elegir comprar entre nuestros 5 tipos de productos:
