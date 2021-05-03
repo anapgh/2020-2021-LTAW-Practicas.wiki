@@ -269,15 +269,15 @@ En este archivo nos encontraremos lo siguiente:
         }else if (myURL.pathname == '/login'){
             //-- Comprobamos si hay cookie de ese usuario
             if(user){
-            //-- No le mandamos el formulario
-            //-- Le decimos que ya esta logeado
-            console.log('Hay cookie guardada, ya estas logeado');
-            content = LOGIN.replace("USUARIO", user );
+                //-- No le mandamos el formulario
+                //-- Le decimos que ya esta logeado
+                console.log('Hay cookie guardada, ya estas logeado');
+                content = LOGIN.replace("USUARIO", user );
 
             }else{
-            console.log('No hay cookie, hay que logearse');
-            //-- Le mandamos el formulario para que se registre
-            content = FORMULARIO;
+                console.log('No hay cookie, hay que logearse');
+                //-- Le mandamos el formulario para que se registre
+                content = FORMULARIO;
             }
             ext = "html";    
       ```             
