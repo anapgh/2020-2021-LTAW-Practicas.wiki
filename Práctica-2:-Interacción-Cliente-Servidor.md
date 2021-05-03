@@ -41,8 +41,38 @@ En nuestro caso, esta compuesta por varios documentos de HTML, hojas de estilo C
        * Botón **Finalizar compra** donde te muestra tu cesta y un formulario, hace referencia a los archivos *form-comprar.html* siendo el formulario (_**recurso /comprar**_), y *form-comprar-res.html* siendo la respuesta (**_recurso /finalizar_**). Este boton solo aparece si estas logueado.
        * **Caja de búsquedas de productos**, el cual hace referencia al _**recurso /buscar**_.
        * **5 productos** (bufandas, gorros, monederos, jerséis y bolsos), y que cada imagen nos vincula a un documento HTML personalizado (*product1.html*, *product2.html*, *product3.html*, *product4.html* y *product5.html*) con un archivo css en común, *product1.css*. Además, estos documentos comparten la misma estética, el mismo logo y la misma barra **añadir carrito**, haciendo referencia al _**recurso producto/carrito**_  y al html *carrito.html* y **acceso a pagina principal** haciendo referencia al _**recurso /**_ y al html *main.html*.
-
-     ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/html.JPG)
+     ```html
+     <html lang="en">
+        <head>
+          <meta charset="UTF-8">
+          <meta http-equiv="X-UA-Compatible" content="IE=edge">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>Pagina principal</title>
+          <link rel="stylesheet" href="main.css">
+          <link rel="icon" href="favicon.ico">
+          <script src="cliente.js" defer></script>
+        </head>
+        <body>
+            <h1><img src="imagenes/logo-tienda3.jpg" id='logo'></h1>
+            <h3></h3>
+            <div id='barra'>
+                <a class= "elemen" href="/login">Login</a>
+                <b></b>
+                <input type="text" placeholder="Buscar..." id="caja" autocomplete="on">
+                <a href="/buscar"><button class='button'>Buscar</button></a>
+                <p id="display1"></p>
+            </div>
+            <h2>Productos</h2>
+            <div id='productos'>
+                <a href="/producto1"><img src="imagenes/bufanda-logo.JPG" class='logo'></a>
+                <a href="/producto2"><img src="imagenes/gorro-logo.JPG" class='logo'></a>
+                <a href="/producto3"><img src="imagenes/monedero-logo.JPG" class='logo'></a>
+                <a href="/producto4"><img src="imagenes/jersey-logo.JPG" class='logo'></a>
+                <a href="/producto5"><img src="imagenes/bolso-logo.JPG" class='logo'></a>
+           </div>
+         </body>
+      </html>
+     ```
 
 ### Back end 
 En diseño de software el *back end* es la parte que procesa la entrada desde el *front end*.
@@ -52,11 +82,15 @@ En nuestro caso, esta compuesta por un único archivo de JavaScript llamado *for
 En este archivo nos encontraremos lo siguiente:
 
 1. Importación de los **módulos** a utilizar, *http*, *fs* y *url*.
-
-   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/modulos.JPG)
+   ```javascript
+   //-- Importación de módulos
+   const http = require('http');
+   const fs = require('fs');
+   ```
 2. El **puerto** donde escucha el servidor, en este caso, el puerto **9000**.
-
-   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/puerto.JPG)
+   ```javascript
+   const PUERTO = 9000;
+   ```
 3. Leer los ficheros que contienen las páginas web con el módulo *fs* y el método **readFileSync('fichero', 'utf-8)**:
     * **Formulario**: *form-user.html*, que contiene el formulario para loguearse.
     * **Main**: *main.html*, que contiene la página principal.
@@ -70,36 +104,145 @@ En este archivo nos encontraremos lo siguiente:
     * **Respuestacomp**: *form-comprar-res.html*, que contiene la respuesta al finalizar la compra.
 4. Leer el fichero **json** con el método **readFileSync()** y **parseárlo**:
 
-   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/jsonlectura.JPG)
+   ```javascript
+   //-- Nombre del fichero JSON a leer
+   const FICHERO_JSON = ("tienda.json");
+
+   //-- Leer el fichero JSON
+   //-- de esta forma lo hacemos sincrona
+   const  tienda_json = fs.readFileSync(FICHERO_JSON);
+
+   //-- Crear la estructura tienda a partir del contenido del fichero
+   //-- nos devuelve la estructura del json
+   const tienda = JSON.parse(tienda_json);
+   ```
 
 5. Creamos variables globales que nos van a ser de ayuda, como **busqueda** para que sea utilizado para el recurso */buscar*, **main_pag** para no perder el contenido de la pagina principal, **content** donde guardaremos el contenido a devolver.
 6. Creamos un array de nombres registrados y productos registrados que se encuentran en nuestra base de datos para luego poder comparar.
+      ```javascript
+      //-- Defino arrays
+      let nombre_reg = [];
+      let password_reg = [];
 
-      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/nombres-registrados.JPG)
+      //-- Imprimir usuarios  registrados
+      //-- Recorrer el json para buscar los clientes registrados
+      let usuarios_reg = tienda[1]["usuarios"];
+      for (i = 0; i < usuarios_reg.length; i++){
+          nombre_reg.push(usuarios_reg[i]["usuario"]);
+          password_reg.push(usuarios_reg[i]["password"]);
+      };
+      ```
 
 7. Creamos array de los productos que contiene el json, extraemos su **nombre**, su **precio** y su **descripción** ya que luego se utilizará para mostrar esos valores en cada página correspondiente.
-
-      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/productos-json.JPG)
-
+      ```javascript
+      // Obtenemos los productos del json
+      prod = tienda[0]["productos"]
+      //-- Array de productos del json
+      let productos_json = []
+      //-- Array de descripciones
+      let descripcion = [];
+      //-- Array de precios
+      let precio = [];
+      for (i=0; i<prod.length; i++){
+          key = Object.keys(prod[i])[0]
+          producto = prod[i]
+          list = producto[key]
+          descripcion[key] = [];
+          precio[key] = [];
+          for (j=0; j<list.length; j++){
+             nombre = list[j]["nombre"]
+             descrip = list[j]["descripcion"]
+             prec = list[j]["precio"]
+             productos_json.push(nombre);
+             descripcion[key].push(descrip);
+             precio[key].push(prec)
+         }
+      }
+      console.log(productos_json)
+      ```           
 8. Definimos los tipos de **mime** que vamos a utilizar:
 
-      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/mime.JPG)
+      ```javascript
+      //-- Definir los tipos de mime
+      const mime_type = {
+        "html" : "text/html",
+        "css"  : "text/css",
+        "js"   : "application/javascript",
+        "jpg"  : "image/jpg",
+        "JPG"  : "image/jpg",
+        "jpeg" : "image/jpeg",
+        "png"  : "image/png",
+        "gif"  : "image/gif",
+        "ico"  : "image/x-icon",
+        "json" : "application/json",
+        "ttf"  : "font/ttf"
+      };
+      ```
 
 9. **Creación del servidor** utilizando el módulo *http*, con el método **createServer** con una **función de retrollamada**, siendo *req* la **solicitud** y *res* la **respuesta**:
     * _**const server = http.createServer(function(req, res){}**_
 
 10. Dentro de la función de retrollamada, extraemos el **recurso solicitado** de la petición *(req)* con el **método url**, **parseándolo** y **creando un objeto de url**.
-
-      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/myUrl.JPG)
-
+      ```javascript
+      //-- Construir el objeto url con la url de la solicitud
+      //-- De aqui leo los metodo de la URL
+      const myURL = new URL(req.url, 'http://' + req.headers['host']);  
+      console.log("");
+      console.log("Método: " + req.method); //-- metodo
+      console.log("Recurso: " + req.url); //-- recurso
+      console.log("Ruta: " + myURL.pathname); //-- ruta sin parametros
+      console.log("Parametros: " + myURL.searchParams); //-- parametos separados
+      ```
 11. Comprobamos si hay **cookies**, y si es así extraemos las que se llamen **user** o **carrito**.
+    ```javascript
+    //-- Comprobamos si hay cookies
+    if (cookie) {
+        console.log("Cookie: " + cookie);
 
-      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/cookies.JPG)
+        //-- Obtener un array con todos los pares nombre-valor
+        let pares = cookie.split(";");
+
+        //-- Recorrer todos los pares nombre-valor
+        pares.forEach((element, index) => {
+
+        //-- Obtener los nombres y valores por separado
+        let [nombre, valor] = element.split('=');
+
+        //-- Leer nombres
+        //-- Solo si el nombre es 'user'
+        if (nombre.trim() === 'user') {
+        user = valor;
+        //-- Si el nombre es 'carrito'
+        }else if (nombre.trim() === 'carrito') {
+        carrito = valor;
+        }
+    });
+    }else {
+        console.log("Petición sin cookie");
+    } 
+    ```
 
 12. Leemos los **parámetros** correspondientes a los formularios de **login** y **finalizar compra**, que son *nombre*, *password*, *direccion* y *tarjeta*.
 13. Hacemos una comprobación de si los parámetros *direccion* y *tarjeta* son distintos de **null**, si es así significará que se ha realizado una compra y se tiene que guardar el pedido en la base de datos (en nuestro caso un json distinto para no modificar el original).
+    ```javascript
+    //-- Comprobamos si la direccion y tarjeta es distinto de null
+    if ((direccion != null) && (tarjeta != null)){
+        //-- Añadirlos al pedido
+        let pedido = {"usuario" : user,
+                    "tarjeta" : tarjeta,
+                    "direccion" : direccion,
+                    "productos": list_productos}
 
-      ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/comprobardireccion.JPG)
+        //-- Añadir el pedido a la tienda
+        tienda[2]["pedidos"].push(pedido)
+    
+        //-- Convertir la variable a cadena JSON
+        let mytienda = JSON.stringify(tienda, null, 4);
+
+        //-- Guardarla en el fichero destino
+        fs.writeFileSync(FICHERO_JSON_OUT, mytienda);
+    };
+    ```
 
 14. Comprobamos los **recursos solicitados**, con *myURL.pathname*:
     * **recurso '/'**: Se solicita el recurso raíz, se comprobará si el usuario esta logueado o no para mostrar una página principal con el nombre de usuario y la opción de realizar la compra, o sin él usuario y sin poder realizar una compra. Todo el contenido, se guardará en nuestra variable global **content** al igual que se devolverá el **content_type** determinado, por defecto el mime *text/html*.
@@ -216,3 +359,5 @@ A continuación, puedes seguir los siguientes pasos:
 Las mejoras realizadas han sido:
   * **Autentificación con usuario y password**.
   * En el registro de los pedidos realizados, se ha tenido en cuenta la **cantidad de cada producto** (más de 1)
+
+***
