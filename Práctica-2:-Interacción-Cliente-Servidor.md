@@ -41,7 +41,7 @@ En nuestro caso, esta compuesta por varios documentos de HTML, hojas de estilo C
        * **Caja de búsquedas de productos**, el cual hace referencia al _**recurso /buscar**_.
        * **5 productos** (bufandas, gorros, monederos, jerséis y bolsos), y que cada imagen nos vincula a un documento HTML personalizado (*product1.html*, *product2.html*, *product3.html*, *product4.html* y *product5.html*) con un archivo css en común, *product1.css*. Además, estos documentos comparten la misma estética, el mismo logo y la misma barra **añadir carrito**, haciendo referencia al _** recurso producto/carrito**_  y al html *carrito.html* y **acceso a pagina principal** haciendo referencia al _**recurso /**_ y al html *main.html*.
 
-![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/html.JPG)
+     ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/html.JPG)
 
 ### Back end 
 
@@ -89,7 +89,8 @@ Y tu pedido se habrá guardado en la base de datos de json.
 ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/json.JPG)
 
 9. Por otro lado, en la página de inicio también puedes encontrar una _barra de búsqueda_, la cual al introducir un producto te mostrará que productos coinciden con el introducido. Además, en esta barra de búsqueda te aparecerá un menú desplegable con los productos que has buscado anteriormente. Cualquier producto que elijas, deberás dar al botón *Buscar*.
-![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/busqueda.JPG)
+
+   ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/busqueda.JPG)
 
 10. Centrándonos en los productos, si le hacemos *click* a cada uno, veremos los diferentes tipos con sus respectivos precios y descripciones, leídos del json.
 ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/producto.JPG)
