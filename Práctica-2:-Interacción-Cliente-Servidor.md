@@ -128,15 +128,25 @@ En este archivo nos encontraremos lo siguiente:
        productos a pedido: 
              ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/carrito-2.JPG)            
 
+    * **recurso '/productos'**: Al solicitar este recurso, tenemos en cuenta la **barra de búsquedas** y nos mostrará por consola los productos que coinciden con esa búsqueda. Además, guardaremos en la variable global **busqueda** el resultado, para usarlo en el siguiente recurso.   
+            ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/recursoproductos1.JPG) 
 
+       Este recurso, va a estar enlazado con el fichero *cliente.js*, el cual va a devolver por pantalla en el 
+       **display** correspondiente los productos que coincidan con estas búsqueda cuando la búsqueda sea mayor 
+       o igual a 3 caracteres. Esto va a ser nuestra **petición AJAX**, que se realizará con el método 
+       **XMLHttpRequest()**.
 
-______________________
-7. Tras esto, haciendo uso del **modulo fs** y de su **método** *readFyle* con una función de retrollamada, hacemos **control** de si la página es encontrada, **mensaje de 200 OK**, o si no lo es, **mensaje de 404 NOT FOUND** en la **cabecera**, usando *res.writeHead()*.
-8. Además, nos va a ir devolviendo el tipo de recurso solicitado en función de su **mime**, en el campo **Content-Type** de la cabecera, y escribiendo los datos con *res.write()* y terminando con *res.end()*
-9. **Activar el servidor** creado, para que escuche en el **puerto** definido
+    * **recurso '/buscar'**: Este recurso se solicita cuando das al **botón 'buscar** de la página principal al realizar una **búsqueda**, de esta manera, comprobará que producto se ha buscado y te devolverá la página del producto correspondiente, y sino te mantendrá en la página principal.
+
+    * **recurso distinto a los demás**: Si se solicita un recurso que no es ninguno de los anteriores, extraerá el **nombre del recurso* (*path*), comprobará sus carpetas y establecerá un fichero de busqueda **filename**. De esta manera, cogerá la **extensión** del fichero pedido para poder obtener su **mime**. Luego se leerá el recurso solicitado con el modulo *fs* y su método **readFile()**. En el caso de que no sea un recurso que tenga, se obtendrá una página de **404 NOT FOUND**.
+          ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P2/wiki/resto.JPG) 
+
+15. En cada solicitud de recurso, se hará con el método GET estableciendo los campos de cabecera **Content-Type** con el valor del **mime**, y un **mensaje de 200 OK**, o si da error, **mensaje de 404 NOT FOUND** usando *res.writeHead()* *res.setHeader()*. Además, se va a ir escribiendo los datos con *res.write()* y terminando con *res.end()*.
+16. * **Activar el servidor creado**, para que escuche en el **puerto** definido
    * _**server.listen(PUERTO);**_
-10. Además, te irás encontrando **comentarios en la consola**, para guiarte un poco el camino.
-11. **¡SUERTE!**
+17. Además, te irás encontrando **comentarios en la consola**, para guiarte un poco el camino.
+18. **¡SUERTE!**
+
 ____________
 
 ## Manual del usuario
