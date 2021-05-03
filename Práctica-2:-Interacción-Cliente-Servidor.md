@@ -14,12 +14,27 @@ Lo primero que te vas a encontrar es una carpeta llena de archivos:
 Omitimos Ejemplos, L5, S5, S6 y S7(son de ejercicios de aprendizaje) y wiki (que trae imágenes para crear el manual). Por lo que nos quedamos con lo demás:
 * Carpeta Imágenes: con las imágenes a utilizar en el proyecto.
 * Diferentes archivos:
-  * Varios archivos HTML. El principal *main.html*, uno por cada producto y los demás de login, carrito, etc.
+  * Varios archivos **HTML**. El principal *main.html*, uno por cada producto y los demás de login, carrito, etc.
   * Icono **Favicon**.
-  * 2 archivos CSS. Para el estilo en general y otro especializado para los productos.
-  * 2 archivos Js. Para el servidor, *form-server2.js* y otro para el cliente, *cliente.js*.
+  * 2 archivos **CSS**. Para el estilo en general y otro especializado para los productos.
+  * 2 archivos **Js**. Para el servidor, *form-server2.js* y otro para el cliente, *cliente.js*.
+
+Nuestro proyecto consiste en una tienda de productos artesanos de lanas, la cual tiene una parte Front end (lo que ve el cliente) y una parte Back end (el servidor).
 
 ### Front end
+El diseño de software del front end es la parte del software que interactúa con los usuarios.
+
+En nuestro caso, esta compuesta por varios documentos de HTML, hojas de estilo CSS y un archivo JavaScript. Concretamente:
+* La página principal, llamada *main.html* y tiene su propia hoja de estilo llamada *main.css*. En esta página podemos encontrar:
+  1. En la cabecera Head:
+
+El formato de texto, en este caso UTF-8.
+El título de la página.
+La compatibilidad con diferentes dispositivos.
+El link con su hoja de estilo CSS.
+Y su icono de favicon (propio) creado en la siguiente página: favicon
+* Páginas de cada producto, *product1.html*, *product2.html*, *product3.html*, *product4.html* y *product5.html*. En estas páginas
+
 
 ### Back end 
 
