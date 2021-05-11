@@ -161,10 +161,55 @@ En esta página podemos encontrar:
     };
     ```   
 
-   
-
+  
 ### Back end 
 En diseño de software el *back end* es la parte que procesa la entrada desde el *front end*.
+
+En nuestro caso, esta compuesta por un único archivo de JavaScript llamado *server.js* , que lo ejecutaremos con *node.js*.
+
+En este archivo nos encontraremos lo siguiente:
+
+1. Importación de los **módulos** a utilizar, *socket*, *http*, *express* y *colors*.
+   ```javascript
+   //-- Cargar las dependencias
+   const socket = require('socket.io');
+   const express = require('express');
+   const colors = require('colors');
+   ```
+2. El **puerto** donde escucha el servidor, en este caso, el puerto **9000**.
+   ```javascript
+   const PUERTO = 9000;
+   ```
+3. Crear las variables de los mensajes de texto necesarias.
+4. Crear una **aplicación web** con *'express'*, y asociarla a un **servidor http**. Se crea un **servidor websocket** asociado al **servidor web**.
+   ```javascript
+   //-- Crear una nueva aplciacion web
+   const app = express();
+
+   //-- Crear un servidor, asosiaco a la App de express
+   const server = http.Server(app);
+
+   //-- Crear el servidor de websockets, asociado al servidor http
+   const io = socket(server);
+   ```
+5. Definimos los **puntos de entrada** de  nuestra **aplicación web**, este caso solo tenemos una que va a ser la página principal *index.html*. 
+6. Hacemos una **gestión de sockets io** utilizando diferentes eventos:
+   * Evento de nueva conexión. Informa de una nueva conexión en el chat.
+   * Evento de desconexión. Informa de una desconexión del chat.
+   * Evento de mensaje. Recibirá los mensajes enviados por los clientes. Hay dos tipos:
+      * Mensajes normales. Se reenvían a todos los clientes conectados, utilizando:
+        ```javascript
+        io.send(msg);
+        ```
+      * Mensajes con comandos especiales. Se reenvía la respuesta solo al cliente que lo ha solicitado, utilizando: 
+        ```javascript
+        socket.send(msg);
+        ```
+        Estos comandos se detectan con el **carácter '/'**, y van a ser los siguientes:
+        1. **'/help'**: Mostrar los comandos soportados.
+        2. **'/list'**: Mostrar el numero de usuarios conectados. Esto se irá calculando en función de los eventos anteriores.
+        3. **'/hello'**: El servidor te devuelve el saludo.
+        4. **'/date'**: Mostrar la fecha actual.
 
 ## Manual del usuario
 
