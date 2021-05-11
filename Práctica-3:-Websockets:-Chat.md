@@ -350,6 +350,39 @@ server.listen(PUERTO);
 console.log("Escuchando en puerto: " + PUERTO);
 ```
 ## Manual del usuario
+### ¡Bienvenido al **Chat**!
+
+A continuación, puedes seguir los siguientes pasos:
+1. Lo primero de todo, debes instalar en tu ordenador los paquetes de *node* de los que depende el funcionamiento del **Chat**. Para ello mete la ruta de la carpeta donde se encuentra tu práctica en la *shell* y ejecuta los siguientes comandos:
+```
+npm i websocket
+```
+```
+npm i socket.io
+```
+```
+npm i express
+```
+```
+npm i colors
+```
+2. Después de tener los paquetes instalados, abre el terminal como puede ser el integrado de *VSCode* y escribe lo siguiente:
+   * **node_ server.js_**
+3. Tras esto, se te iniciará el servidor de nuestra aplicación chat.
+4. Después, abre un navegador como puede ser *Firefox*, e introduce la dirección IP de *localhost* (127.0.0.1) y el puerto donde escucha el servidor (9000), de la siguiente manera como URL:
+    * _**127.0.0.1:9000**_
+5. ¡Ya podrás visualizar el chat!
+ ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P3/wiki/Paginaweb.JPG)
+6. Abre tantos navegadores como clientes/usuarios quieras en tu chat.
+7. Podrás elegir tu **nickname**, para ello escríbelo y dale a *ENTER*. Si no eliges ningún nickname, por defecto de llamarás *'desconcido'*.
+8. Los **mensajes** escríbelos y dale a *ENTER* para enviar. Todos los mensajes que mandes le llegarán a todos los usuarios conectados. Además, con cada **mensaje recibido** sonará un **tono**.
+9. El chat te informará de las **nuevas conexiones**, de los **abandonos** del chat y de cuando un **usuario esta escribiendo**.
+10. Podrás solicitar ciertos **recursos especiales** escribiendo en la caja de mensajes esto:
+   * **'/help'**: Mostrar los comandos soportados.
+   * **'/list'**: Mostrar el numero de usuarios conectados. 
+   * **'/hello'**: El servidor te devuelve el saludo.
+   * **'/date'**: Mostrar la fecha actual.
+11. Y ya solo queda decirte que... **¡A CHATEAR!**.
 
 
 ## Mejoras
