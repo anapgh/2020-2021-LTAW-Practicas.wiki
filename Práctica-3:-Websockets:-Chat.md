@@ -376,7 +376,7 @@ A continuación, puedes seguir los siguientes pasos:
 
    ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P3/wiki/Paginaweb1.JPG)
 6. Abre tantos navegadores como clientes/usuarios quieras en tu chat.
-7. Podrás elegir tu **nickname**, para ello escríbelo y dale a *ENTER*. Si no eliges ningún nickname, por defecto de llamarás *'desconcido'*.
+7. Podrás elegir tu **nickname**, para ello escríbelo y dale a *ENTER*. Si no eliges ningún nickname, por defecto de llamarás *'desconocido'*.
 8. Los **mensajes** escríbelos y dale a *ENTER* para enviar. Todos los mensajes que mandes le llegarán a todos los usuarios conectados. Además, con cada **mensaje recibido** sonará un **tono**.
 9. El chat te informará de las **nuevas conexiones**, de los **abandonos** del chat y de cuando un **usuario esta escribiendo**.
 
