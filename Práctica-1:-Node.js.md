@@ -3,6 +3,7 @@
 ## Índice de contenidos
 * [Documentación técnica](#Documentación-técnica)
 * [Manual de usuario](#Manual-del-usuario)
+* [Mejoras](#Mejoras)
 
 ## Documentación técnica
 ### ¡Bienvenido!
@@ -83,6 +84,10 @@ A continuación, puedes seguir los siguientes pasos:
 8. Y para terminar, podrás hacer *click* al carrito para comprar, pero... _**404 NOT FOUND**_. **¡SEGUIREMOS TRABAJANDO!**
 
    **ESPERO VEROS MUY PRONTO :)** 
+
+## Mejoras
+* Se ha añadido estilo con css a cada página.
+
 
 ## Autor
 >[Ana Poveda Garcia Herrero](https://github.com/anapgh) 
