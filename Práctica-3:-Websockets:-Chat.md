@@ -400,3 +400,8 @@ Las mejoras realizadas han sido:
   * Permitir que los usuarios tengan nicknames.
   * Añadir la funcionalidad de "El usuario x está escribiendo...".
 
+## Autor
+>[Ana Poveda Garcia Herrero](https://github.com/anapgh) 
+
+## Licencia
+![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P0/wiki/licencia.PNG)
