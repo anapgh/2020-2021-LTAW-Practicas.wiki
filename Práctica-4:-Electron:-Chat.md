@@ -69,7 +69,7 @@ A continuación, puedes seguir los siguientes pasos:
 
 2. Después de tener los paquetes instalados, abre el terminal como puede ser el integrado de *VSCode* y escribe lo siguiente:
    * **npm start**
-3. Tras esto, se te iniciará el servidor de nuestro servidor chat (como ya vimos en la P3) y se nos abrirá además la **aplicación electron**, en la cual podremos ver información del sistema, de versiones, la ip para conectarse, el numero de usuarios conectados y los mensajes mandados por clientes.
+3. Tras esto, se te iniciará el servidor de nuestro servidor chat (como ya vimos en la P3) y se nos abrirá además la **aplicación electron**, en la cual podremos ver información del sistema, de versiones, la ip para conectarse, el número de usuarios conectados y los mensajes mandados por clientes.
    ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P4/wiki/app-electron.JPG)
 4. Después, al igual que hicimos en la P3, abre un navegador como puede ser *Firefox*, e introduce la dirección IP de *localhost* (127.0.0.1) y el puerto donde escucha el servidor (9000), de la siguiente manera como URL:
     * _**127.0.0.1:9000**_ 
@@ -96,9 +96,12 @@ A continuación, puedes seguir los siguientes pasos:
            ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P3/wiki/hello-date.JPG)
 5. Todo esto que sucede en este chat, creado en la P3, se va a mostrar en nuestra **aplicación de electron**. 
 6. **Recibe todos los mensajes enviados** por los clientes. Y puede ver cuantos están conectados.
+
    ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P4/wiki/app-funcion.JPG)
 7. Puede además enviarle un mensaje a todos los clientes conectados pulsando al botón **Message**.
+
    ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P4/wiki/mensaje.JPG)
+
 8. Y para poder **unirte** a este chat server puedes introducir la **ip** dada o coger el ***código qr**, y así poder verlo en el mismo dispositivo.
 9. Y ya solo queda decirte que... **¡A CHATEAR!**.
 
