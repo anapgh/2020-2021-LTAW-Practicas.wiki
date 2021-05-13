@@ -83,3 +83,9 @@ A continuación, puedes seguir los siguientes pasos:
 8. Y para terminar, podrás hacer *click* al carrito para comprar, pero... _**404 NOT FOUND**_. **¡SEGUIREMOS TRABAJANDO!**
 
    **ESPERO VEROS MUY PRONTO :)** 
+
+## Autor
+>[Ana Poveda Garcia Herrero](https://github.com/anapgh) 
+
+## Licencia
+![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P0/wiki/licencia.PNG)
