@@ -460,9 +460,6 @@ A continuación, puedes seguir los siguientes pasos:
    ```
    npm i process
    ```
-   ```
-   npm i electron-builder --save-dev
-   ```
 
 2. Después de tener los paquetes instalados, abre el terminal como puede ser el integrado de *VSCode* y escribe lo siguiente:
    * **npm start**
