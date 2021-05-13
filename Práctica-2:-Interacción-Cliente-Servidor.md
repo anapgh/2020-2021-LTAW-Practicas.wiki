@@ -582,3 +582,8 @@ Las mejoras realizadas han sido:
   * En el registro de los pedidos realizados, se ha tenido en cuenta la **cantidad de cada producto** (más de 1)
 
 ***
+## Autor
+>[Ana Poveda Garcia Herrero](https://github.com/anapgh) 
+
+## Licencia
+![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P0/wiki/licencia.PNG)
