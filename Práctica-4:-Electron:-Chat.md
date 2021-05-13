@@ -65,7 +65,7 @@ En nuestro caso también se llama **main.js**, va a estar basada en nuestra P3, 
    });
    ```
 Aquí tenemos el código completo:
-````javascript
+```javascript
 //-- Cargar las dependencias
 const socket = require('socket.io');
 const http = require('http');
@@ -365,73 +365,74 @@ En esta página podemos encontrar:
     2. Va a obtener los valores a mostrar en la interfaz gráfica mediante la comunicación con el proceso principal. Esto lo va a hacer mediante el método **_ipc.Renderer.on()_**. Cuando llegue un evento con ese nombre, recibirá la información, en ste caso, la **información del sistema**, el **número de usuarios conectados*, la **ip**, el **puerto** y el **fichero html** del renderizador (para luego crear la url). Además, también se va a recibir los **mensajes de los clientes**.
     3. También, se va a generar el **código qr** de la url mediante el método **_toDataURL()_**.
     4. Por último, cada vez que se pulse al bóton de **Message**, se le enviará un mensaje al **proceso principal** mediante el método _**ipcRenderer.invoke(evento, mensaje)**_.
-  Aquí tenemos el código completo:
-  ```javascript
-  //-- Es el proceso de renderizado
 
-  const electron = require('electron');
-  const qrcode = require('qrcode');
+    Aquí tenemos el código completo:
+    ```javascript
+    //-- Es el proceso de renderizado
 
-  console.log("Hola desde el proceso de la web...");
+    const electron = require('electron');
+    const qrcode = require('qrcode');
 
-  //-- Obtener elementos de la interfaz
-  const v_node = document.getElementById("info1");
-  const v_chrome = document.getElementById("info2");
-  const v_electron = document.getElementById("info3");
-  const archi = document.getElementById("info4");
-  const plataf = document.getElementById("info5");
-  const direct = document.getElementById("info6");
-  const num_usuarios = document.getElementById("users");
-  const dir_ip = document.getElementById("ip");
-  const code = document.getElementById("qrcode");
-  const boton = document.getElementById("btn_test");
-  const mensajes = document.getElementById("display");
+    console.log("Hola desde el proceso de la web...");
+
+    //-- Obtener elementos de la interfaz
+    const v_node = document.getElementById("info1");
+    const v_chrome = document.getElementById("info2");
+    const v_electron = document.getElementById("info3");
+    const archi = document.getElementById("info4");
+    const plataf = document.getElementById("info5");
+    const direct = document.getElementById("info6");
+    const num_usuarios = document.getElementById("users");
+    const dir_ip = document.getElementById("ip");
+    const code = document.getElementById("qrcode");
+    const boton = document.getElementById("btn_test");
+    const mensajes = document.getElementById("display");
 
 
-  //------ Mensajes recibidos del proceso MAIN ------
+    //------ Mensajes recibidos del proceso MAIN ------
 
-  //-- Información del sistema
-  electron.ipcRenderer.on('informacion', (event, message) => {
-      console.log("Recibido: " + message);
+    //-- Información del sistema
+    electron.ipcRenderer.on('informacion', (event, message) => {
+        console.log("Recibido: " + message);
 
-      //-- Extraemos cada dato
-      v_node.textContent = message[0];
-      v_chrome.textContent = message[1];
-      v_electron.textContent = message[2];
-      archi.textContent = message[3];
-      plataf.textContent = message[4];
-      direct.textContent = message[5]
-      url = ("http://" + message[6] + ":" + message[7] + "/" + message[8]);
-      dir_ip.textContent = url;
+        //-- Extraemos cada dato
+        v_node.textContent = message[0];
+        v_chrome.textContent = message[1];
+        v_electron.textContent = message[2];
+        archi.textContent = message[3];
+        plataf.textContent = message[4];
+        direct.textContent = message[5]
+        url = ("http://" + message[6] + ":" + message[7] + "/" + message[8]);
+        dir_ip.textContent = url;
 
-      //-- Generar el codigo qr de la url
-      qrcode.toDataURL(url, function (err, url) {
-          code.src = url;
-      });
+        //-- Generar el codigo qr de la url
+        qrcode.toDataURL(url, function (err, url) {
+            code.src = url;
+        });
 
-  });
+    });
 
-  //-- Numero de usuarios
-  electron.ipcRenderer.on('users', (event, message) => {
-      console.log("Recibido: " + message);
-      num_usuarios.textContent = message;
-  });
+    //-- Numero de usuarios
+    electron.ipcRenderer.on('users', (event, message) => {
+        console.log("Recibido: " + message);
+        num_usuarios.textContent = message;
+    });
 
-  //-- Mensajes de los clientes
-  electron.ipcRenderer.on('msg_client', (event, message) => {
-      console.log("Recibido: " + message);
-      mensajes.innerHTML += message + "<br>";
-  });
+    //-- Mensajes de los clientes
+    electron.ipcRenderer.on('msg_client', (event, message) => {
+        console.log("Recibido: " + message);
+        mensajes.innerHTML += message + "<br>";
+    });
 
-  //------ Mensajes enviados al proceso MAIN ------
-  boton.onclick = () => {
-      console.log("Botón apretado!");
+    //------ Mensajes enviados al proceso MAIN ------
+    boton.onclick = () => {
+        console.log("Botón apretado!");
 
-      //-- Enviar mensaje al proceso principal
-      electron.ipcRenderer.invoke('test', ">>> ESTAIS SIENDO OBSERVADOS POR UNA APP");
-  };  
+        //-- Enviar mensaje al proceso principal
+        electron.ipcRenderer.invoke('test', ">>> ESTAIS SIENDO OBSERVADOS POR UNA APP");
+    };  
 
-  ```
+    ```
 
 ## Manual del usuario
 ### ¡Bienvenido al **Chat Server**!
