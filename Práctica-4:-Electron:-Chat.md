@@ -14,6 +14,7 @@ Lo primero que te vas a encontrar es una carpeta llena de archivos:
 ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P4/wiki/archivos.JPG)
 
 Omitimos S10 (son de ejercicios de aprendizaje) y wiki (que trae imágenes para crear el manual). Por lo que nos quedamos con lo demás:
+  * **dist**. Donde se encuentra el empaquetado de la aplicación.
   * **node_modules**. Se encuentran los módulos instalados en *node*.  
   * **package-lock** y **package**. Se encuentran las dependencias del programa.
   * **main.js**. Programa principal del procesado principal de la web (servidor). 
