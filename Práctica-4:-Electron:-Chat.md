@@ -507,3 +507,9 @@ Las mejoras realizadas han sido:
   * Empaquetado de la app, par el sistema operativo ubuntu/linux.
   * Mostrar la URL de conexión mediante un código QR en la interfaz gráfica.
   * Mostrar más información del sistema: Arquitectura, plataforma y directorio.
+
+## Autor
+>[Ana Poveda Garcia Herrero](https://github.com/anapgh) 
+
+## Licencia
+![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P0/wiki/licencia.PNG)
