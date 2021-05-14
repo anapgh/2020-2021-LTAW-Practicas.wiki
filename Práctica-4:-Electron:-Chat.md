@@ -502,7 +502,7 @@ A continuación, puedes seguir los siguientes pasos:
 
 ## Mejoras
 Las mejoras realizadas han sido:
-  * Empaquetado de la app, par el sistema operativo ubuntu/linux.
+  * Empaquetado de la app, par el sistema operativo Windows mediante el comando ```npm run dist```.
   * Mostrar la URL de conexión mediante un código QR en la interfaz gráfica.
   * Mostrar más información del sistema: Arquitectura, plataforma y directorio.
 
