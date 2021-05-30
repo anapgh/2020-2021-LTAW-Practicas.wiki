@@ -497,7 +497,7 @@ A continuación, puedes seguir los siguientes pasos:
 
    ![](https://github.com/anapgh/2020-2021-LTAW-Practicas/blob/main/P4/wiki/mensaje.JPG)
 
-8. Y para poder **unirte** a este chat server puedes introducir la **ip** dada o coger el ***código qr**, y así poder verlo en el mismo dispositivo.
+8. Y para poder **unirte** a este chat server puedes introducir la **ip** dada o coger el **código qr**, y así poder verlo en el mismo dispositivo.
 9. Y ya solo queda decirte que... **¡A CHATEAR!**.
 
 ## Mejoras
